@@ -1,0 +1,649 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+
+:root{
+    /* PALETA DE CORES PRETO E AZUL */
+    --bg-color: #0b0d17;       /* Fundo quase preto */
+    --second-bg-color: #15192b; /* Fundo secundário (cinza azulado escuro) */
+    --text-color: #ffffff;      /* Texto Branco */
+    --second-color: #a9adb6;    /* Texto Cinza claro */
+    --main-color: #00e5ff;      /* AZUL NEON (CIANO) - A cor de destaque */
+    
+    --big-font: 5rem;
+    --h2-font: 3rem;
+    --p-font: 1.1rem;
+    --p-small-font: 0.9rem;
+}
+
+body::-webkit-scrollbar {
+	width: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+	border-radius: 10px;
+	background-color: var(--main-color);
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+body{
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+header{
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    padding: 22px 15%;
+    border-bottom: 1px solid transparent;
+    transition: all .45s ease; 
+}
+
+.logo{
+    color: var(--text-color);
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+span{
+    color: var(--main-color);
+}
+
+.navlist{
+    display: flex;
+}
+
+.navlist a{
+    color: var(--second-color);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 25px;
+    transition: all .45s ease;
+}
+
+.navlist a:hover{
+    color: var(--main-color);
+}
+
+.navlist a.active{
+    color: var(--main-color);
+}
+
+#menu-icon{
+    font-size: 35px;
+    color: var(--text-color);
+    z-index: 10001;
+    cursor: pointer;
+    margin-left: 25px;
+    display: none;
+}
+
+section{
+    padding: 160px 15% 120px;
+}
+
+/* Home Section */
+.home{
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    /* Removi a imagem de fundo para ficar clean no preto, mas você pode adicionar uma textura */
+    background: radial-gradient(circle at top right, #1a2238 0%, var(--bg-color) 40%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.slide{
+    margin-bottom: 20px;
+}
+
+.one{
+    display: inline-block;
+    margin-right: 15px;
+    height: 32px;
+    padding: 0 15px;
+    line-height: 32px;
+    font-size: 20px;
+    font-weight: 500;
+    border-radius: 5px;
+    background: var(--main-color);
+    color: var(--bg-color); /* Texto preto no fundo azul */
+}
+
+.two{
+    display: inline-block;
+    color: var(--second-color);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.home-text h1{
+    font-size: var(--big-font);
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.home-text h3{
+    color: var(--text-color);
+    margin: 0 0 35px;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-text p{
+    color: var(--second-color);
+    font-size: var(--p-font);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn{
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: var(--main-color);
+    border-radius: 5px;
+    color: var(--bg-color);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: all .45s ease;
+    box-shadow: 0 0 10px var(--main-color); /* Efeito neon */
+}
+
+.btn:hover{
+    transform: scale(0.9);
+    box-shadow: 0 0 20px var(--main-color);
+}
+
+.btn2{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-left: 35px;
+}
+
+.btn2 span i{
+    height: 55px;
+    width: 55px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    border-radius: 50%;
+    margin-right: 15px;
+    transition: all .45s ease;
+}
+
+.btn2 span i:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--main-color);
+}
+
+header.sticky{
+    background: var(--bg-color);
+    border-bottom: 1px solid #ffffff1a;
+    padding: 12px 15%;
+}
+
+/* About Section */
+.about{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.about-img img{
+    width: 75%;        
+    
+    height: 500px;      
+    object-fit: cover;   
+    
+    border-radius: 10px;
+    border: 2px solid var(--main-color);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.about-text h2 {
+    font-size: var(--h2-font);
+    line-height: 1;
+}
+
+.about-text h4 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.7;
+    margin: 15px 0 30px;
+}
+
+.about-text p {
+    font-size: var(--p-font);
+    color: var(--second-color);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.socials{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    margin-top: 2rem;
+}
+
+.btn-socials{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    font-size: 20px;
+    color: var(--main-color);
+    margin-right: 15px;
+    transition: all .45s ease;
+}
+
+.btn-socials:hover{
+    background: var(--main-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 10px var(--main-color);
+    transform: translateY(-5px);
+}
+
+/* Experience Section */
+.experience{
+    background-color: var(--second-bg-color);
+}
+
+.main-text{
+    text-align: center;
+}
+
+.main-text p{
+    color: var(--second-color);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.main-text h2{
+    font-size: var(--h2-font);
+    line-height: 1;
+}
+
+.timeline{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 1.5rem 0;
+    gap: 20px;
+}
+
+.icon-box{
+    font-size: 40px;
+    color: var(--main-color);
+}
+
+.text-box{
+    padding: 25px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    width: 50vw;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.text-box:hover{
+    border-color: var(--main-color);
+    transform: translateY(-5px);
+}
+
+.text-box h5{
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.text-box small{
+    font-size: 14px;
+    color: var(--main-color);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.text-box p{
+    line-height: 1.8;
+    font-size: var(--p-small-font);
+    color: var(--second-color);
+}
+
+/* Portfolio Section */
+.portfolio-content{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, auto));
+    align-items: center;
+    gap: 2.5rem;
+    margin-top: 4rem;
+}
+
+.row {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    /* Adiciona uma cor de fundo escura para preencher o espaço se a logo não cobrir tudo */
+    background-color: var(--bg-color); 
+    /* Uma borda sutil para definir o cartão */
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.row img {
+    width: 100%;
+    height: 380px;       /* Mantém a altura fixa para todos ficarem iguais */
+    object-fit: contain; /* Garante que a imagem inteira apareça dentro da caixa */
+    padding: 30px;       /* Um respiro para a logo não grudar nas bordas */
+    
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.5s;
+}
+.layer{
+    width: 100%;
+    height: 0;
+    background: linear-gradient(rgba(0,0,0,0.8), var(--main-color));
+    position: absolute;
+    border-radius: 10px;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 40px;
+    transition: height 0.5s;
+}
+
+.layer h5{
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.layer p{
+    color: #fff;
+    font-size: var(--p-small-font);
+    line-height: 1.8;
+}
+
+.row:hover img{
+    transform: scale(1.1);
+}
+
+.row:hover .layer{
+    height: 100%;
+}
+
+/* Services/Skills Section */
+.services{
+    background: var(--bg-color); /* Mesma cor para continuidade ou second-bg */
+}
+
+.services-content{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, auto));
+    align-items: center;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: var(--second-bg-color);
+    border-radius: 8px;
+    transition: all .45s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.s-icons i{
+    font-size: 40px;
+    color: var(--main-color);
+    margin-bottom: 15px;
+}
+
+.box h3{
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.box p{
+    font-size: 14px;
+    color: var(--second-color);
+}
+
+.box:hover{
+    transform: translateY(-8px);
+    border-bottom: 3px solid var(--main-color);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+.end{
+    text-align: center;
+    padding: 20px 15%;
+    background-color: var(--second-bg-color);
+}
+
+.last-text p{
+    color: var(--second-color);
+    font-size: 14px;
+}
+
+#top{
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: none;
+    z-index: 999;
+}
+
+#top.show-top{
+    display: block;
+}
+
+#top i{
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 24px;
+    color: var(--bg-color);
+    background: var(--main-color);
+    box-shadow: 0 0 10px var(--main-color);
+    transition: 0.3s;
+}
+
+#top i:hover{
+    transform: translateY(-5px);
+}
+
+/* Responsividade */
+@media (max-width: 1480px){
+    header{ padding: 12px 2.5%; }
+    header.sticky{ padding: 10px 2.5%; }
+    section{ padding: 110px 3% 60px; }
+}
+
+@media (max-width: 1100px){
+    :root{ --big-font: 4rem; --h2-font: 2.5rem; }
+    .home-text h3{ font-size: 1.6rem; }
+}
+
+@media (max-width: 920px){
+    .about{ grid-template-columns: 1fr; }
+    .about-img{ display: none; } /* Esconde foto no mobile pequeno ou ajusta */
+    .about-text{ text-align: center; }
+    .about-list{ text-align: center; justify-content: center; }
+    .socials { justify-content: center; }
+    .text-box { width: 100%; }
+    .container { flex-direction: column; align-items: center; text-align: center;}
+    .icon-box { margin-bottom: 10px; }
+}
+
+@media (max-width: 780px){
+    #menu-icon{ display: block; }
+    .navlist{
+        position: absolute;
+        top: -1000px;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--second-bg-color);
+        text-align: center;
+        transition: all .45s ease;
+        padding: 20px 0;
+    }
+    .navlist a{ display: block; margin: 15px; font-size: 20px; }
+    .navlist.open{ top: 100%; }
+}
+
+/* --- CSS PARA OS LOGOS DAS EMPRESAS --- */
+
+/* Estiliza a imagem que colocamos dentro do icon-box */
+.icon-box img.company-logo {
+    width: 150px;           /* Define um tamanho fixo para o logo */
+    height: 150px;          /* Altura igual à largura para garantir um quadrado perfeito */
+    border-radius: 50%;    /* A MÁGICA: Isso transforma o quadrado em um círculo */
+    object-fit: cover;     /* Garante que a imagem não fique "esmagada" dentro do círculo */
+
+}
+
+/* Ajuste fino para alinhar melhor o logo circular com o texto */
+.container {
+    align-items: center; /* Centraliza verticalmente o logo com a caixa de texto */
+}
+
+/* --- EFEITO DAS ESTRELAS NA HOME --- */
+
+/* Ajuste na seção Home para segurar o canvas */
+.home {
+    position: relative; /* Importante para segurar o canvas absoluto */
+    overflow: hidden;   /* Garante que nada vaze para fora */
+    /* Mantém o gradiente ou cor de fundo que você já tinha ou usa o novo sugerido */
+    background: radial-gradient(circle at top right, rgba(121, 68, 154, 0.13), transparent),
+                radial-gradient(circle at 20% 80%, rgba(41, 196, 255, 0.13), transparent),
+                #0b0d17; /* Cor de fundo base */
+    z-index: 1;
+}
+
+/* Configuração do Canvas (as estrelas) */
+#star-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fica atrás do texto */
+    pointer-events: auto; /* Permite que o mouse interaja com as estrelas */
+}
+
+/* O texto e botões precisam ficar NA FRENTE das estrelas */
+.home-div {
+    position: relative;
+    z-index: 2; /* Fica na frente do canvas */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center; /* Centraliza verticalmente se necessário */
+}
+
+.portfolio {
+    background: var(--second-bg-color); /* <--- AQUI ESTÁ O TRUQUE */
+}
+
+/* --- Título Fixo nos Projetos --- */
+
+.static-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* Altura da barra do título */
+    background: rgba(0, 0, 0, 0.8); /* Fundo preto transparente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1; /* Fica acima da imagem, mas abaixo do efeito hover */
+    transition: all 0.5s ease;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 1px solid var(--main-color); /* Linha neon charmosa */
+}
+
+.static-title h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+/* Quando passar o mouse, a barra de título fixa some para não atrapalhar o efeito azul */
+.row:hover .static-title {
+    opacity: 0;
+}
+
+/* Ajuste importante para o Layer ficar sempre por cima quando aparecer */
+.layer {
+    z-index: 2; 
+}
